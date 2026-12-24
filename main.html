@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Happy birthday my love!</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+</head>
+
+
+
+<body>
+
+    <!-- Скрытый чекбокс = состояние анимации (открыто / закрыто) -->
+    <input type="checkbox" id="open-letter" class="toggle">
+
+    <audio id="bgmusic" src="music/bg_music.mp3" loop preload="auto"></audio>
+
+    <div class="scene">
+
+        <div class="flash"></div>
+
+        <!-- 1. Фон: затемнение + картинка цветов. Клик по нему закрывает записку -->
+        <label for="open-letter" class="backdrop" aria-label="Закрыть"></label>
+
+        <!-- 2. Свечение #FCFFD9 -->
+        <div class="glow"></div>
+
+        <!-- 3. Конверт (лежит ЗА запиской) -->
+        <label for="open-letter" class="convert_close">
+            <img src="img/convert_close.png" class="convert_close_img" alt="">
+        </label>
+
+        <label for="open-letter" class="convert_open">
+            <img src="img/convert_open.png" class="convert_open_img" alt="">
+        </label>
+
+        <!-- 4. Записка (самый верхний слой) -->
+        <div class="paper">
+            <img src="img/записочк.png" class="paper_img" alt="">
+        </div>
+
+    </div>
+
+    <script>
+        const toggle = document.getElementById('open-letter');
+        const music  = document.getElementById('bgmusic');
+        let startTimer = null;
+
+        toggle.addEventListener('change', () => {
+            if (toggle.checked) {
+            clearTimeout(startTimer);
+            // 250 мс = transition-delay у .paper в вашем CSS
+            startTimer = setTimeout(() => {
+                music.play().catch(err => console.warn('Звук не запустился:', err));
+            }, 250);
+            } else {
+            clearTimeout(startTimer);
+            music.pause();
+            // необязательно: чтобы в следующий раз играло с начала
+            // music.currentTime = 0;
+            }
+        });
+    </script>
+
+</body>
+</html>
